@@ -14,9 +14,9 @@
       <div class="repo-label">caroline-bull / README.md</div>
       <nav>
         <a href="#projects">Projects</a>
-        <a href="#">Experience</a>
-        <a href="#">Resume</a>
-        <a href="#">GitHub</a>
+        <a href="#about">About</a>
+        <a href="resume.pdf">Resume</a>
+        <a href="https://github.com/c-k-bull">GitHub</a>
       </nav>
     </header>
 
@@ -55,40 +55,79 @@
 
       <section id="projects">
         <h2>Projects</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Project</th>
-                <th>What it is</th>
-                <th>Result</th>
-                <th>Links</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>LeaseLens</td>
-                <td>RAG over commercial leases with cited answers</td>
-                <td>MRR .588 → .682 with reranking</td>
-                <td><a href="#">Code</a></td>
-              </tr>
-              <tr>
-                <td>rankmymovies</td>
-                <td>Head-to-head ranking of a Letterboxd export</td>
-                <td>Live</td>
-                <td><a href="https://rankmymovies.vercel.app">Try it</a> · <a href="#">Code</a></td>
-              </tr>
-              <tr>
-                <td>crossword-helper</td>
-                <td>Flask + Postgres app, containerized</td>
-                <td>CI passing</td>
-                <td><a href="#">Try it</a> · <a href="#">Code</a></td>
-              </tr>
-            </tbody>
-          </table>
+
+        <article class="project" id="leaselens">
+          <div class="project-head">
+            <h3>LeaseLens</h3>
+            <p class="project-links">
+              <a href="https://github.com/c-k-bull/leaselens">Code on GitHub</a>
+            </p>
+          </div>
+          <p class="tagline">Ask questions about commercial leases and get answers that cite the exact section they came from.</p>
+          <p>The idea came from my commercial real estate internship. LeaseLens splits lease PDFs into section-aware chunks, retrieves the relevant ones with dense embeddings, reranks the top 20 with a cross-encoder, and has an LLM answer using only the top 4, with citations back to the source.</p>
+          <p>I wrote a 51-question evaluation set by hand so I could measure retrieval instead of eyeballing it. That's how I found the original embedding model was silently cutting chunks off at 256 tokens, and it's how I know the reranker helped: MRR went from .588 to .682. It also includes a fine-tuned DistilBERT clause classifier (70% accuracy against a 39% baseline), a FastAPI backend, 9 pytest tests and GitHub Actions CI. It runs locally in Docker.</p>
+          <p class="stack">Python · ChromaDB · sentence-transformers · DistilBERT · FastAPI · Docker</p>
+        </article>
+
+        <article class="project" id="rankmymovies">
+          <div class="project-head">
+            <h3>rankmymovies</h3>
+            <p class="project-links">
+              <a href="https://rankmymovies.vercel.app">Try it live</a> ·
+              <a href="https://github.com/c-k-bull/rankmymovies">Code on GitHub</a>
+            </p>
+          </div>
+          <p class="tagline">Upload your Letterboxd export and rank everything you've watched through head-to-head matchups.</p>
+          <p>Letterboxd ratings tend to measure how good a film is, and I wanted to rank how much I actually enjoyed them, so rankmymovies asks one question over and over: which would you rather experience for the first time again? A short round builds an initial ranking, and an opt-in "big-time ranking mode" runs many more matchups for people who want precision. Films you watched but never rated start from your own average rating, with a boost if you liked or favorited them.</p>
+          <p>The React frontend is on Vercel and the FastAPI backend and Postgres database are on Render, with film metadata from TMDB.</p>
+          <p class="stack">React · FastAPI · Postgres · pandas · Vercel · Render</p>
+        </article>
+
+        <article class="project" id="crossword-helper">
+          <div class="project-head">
+            <h3>crossword-helper</h3>
+            <p class="project-links">
+              <a href="#">Try it live</a> ·
+              <a href="https://github.com/c-k-bull/crossword-helper">Code on GitHub</a>
+            </p>
+          </div>
+          <p class="tagline">[ONE SENTENCE ON WHAT IT DOES]</p>
+          <p>A Flask app backed by Postgres, containerized with Docker and served by gunicorn on Render. Getting it deployed meant debugging a container that exited silently with code 0, a port conflict with macOS AirPlay on 5000, and a Flask binding issue inside the container. Every push runs the pytest suite in GitHub Actions.</p>
+          <p class="stack">Python · Flask · Postgres · Docker · GitHub Actions</p>
+        </article>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div class="about-layout">
+          <div class="about-text">
+            <p>I'm a junior at the University of Michigan studying Computer Science and Political Science, graduating in May 2028. I'm looking for software engineering and ML internships for summer 2027.</p>
+            <p>I like building things I can measure, which is why most of my projects come with an evaluation set. On campus I'm an instructional aide for EECS 201, a CS peer advisor, and a research assistant doing literature reviews on AI and political institutions for an academic book. I've also studied abroad in São Paulo.</p>
+            <p>Before CS took over, I worked at a public defender's office and in commercial real estate, and I spent three years of high school serving tables at Olga's Kitchen.</p>
+            <p class="resume-link"><a href="resume.pdf">Download my resume (PDF)</a></p>
+          </div>
+
+          <div class="experience">
+            <h3>Experience</h3>
+            <ul>
+              <li><b>FANUC America</b><span>Software &amp; Automation Engineering Intern · Summer 2026</span></li>
+              <li><b>U-M Department of American Culture</b><span>Research Assistant · Feb 2026 to present</span></li>
+              <li><b>U-M Computer Science &amp; Engineering</b><span>Instructional Aide, EECS 201 · CS Peer Advisor</span></li>
+              <li><b>Reach Consulting Group</b><span>VP of New Member Education, Technology Consultant · Aug 2025 to present</span></li>
+              <li><b>Public Defender's Office</b><span>Intern · two summers</span></li>
+              <li><b>Olga's Kitchen</b><span>Server · three years</span></li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
+
+    <footer>
+      <p>Get in touch: <a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a> ·
+        <a href="[YOUR LINKEDIN URL]">LinkedIn</a> ·
+        <a href="https://github.com/c-k-bull">GitHub</a> ·
+        <a href="resume.pdf">Resume</a></p>
+    </footer>
 
     <script src="script.js"></script>
   </body>

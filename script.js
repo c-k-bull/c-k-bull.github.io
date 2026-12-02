@@ -5,12 +5,12 @@ const words = [
   {
     id: "2A", row: 1, col: 0, dir: "across", answer: "LENS",
     detail: "LeaseLens answers questions about commercial leases with citations, using hybrid retrieval and a cross-encoder reranker.",
-    linkText: "Read about LeaseLens", link: "#projects",
+    linkText: "Read about LeaseLens", link: "#leaselens",
   },
   {
     id: "4A", row: 3, col: 2, dir: "across", answer: "FLASK",
     detail: "crossword-helper runs on Flask and Postgres in Docker, with CI on every push. Yes, there is a crossword helper inside this crossword.",
-    linkText: "Open crossword-helper", link: "#projects",
+    linkText: "Read about crossword-helper", link: "#crossword-helper",
   },
   {
     id: "5A", row: 4, col: 0, dir: "across", answer: "SKI",
@@ -20,7 +20,7 @@ const words = [
   {
     id: "6A", row: 6, col: 1, dir: "across", answer: "UMICH",
     detail: "Computer Science at the University of Michigan, graduating May 2028.",
-    linkText: "Resume (PDF)", link: "#",
+    linkText: "Resume (PDF)", link: "resume.pdf",
   },
   {
     id: "1D", row: 0, col: 0, dir: "down", answer: "OLGAS",
@@ -30,7 +30,7 @@ const words = [
   {
     id: "3D", row: 2, col: 4, dir: "down", answer: "FANUC",
     detail: "Software & automation intern at FANUC America. The RFQ system was being rebuilt and didn't work, so I built my own quoting tool in the meantime.",
-    linkText: "", link: "",
+    linkText: "More about my experience", link: "#about",
   },
   {
     id: "4D", row: 3, col: 2, dir: "down", answer: "FILM",

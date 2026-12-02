@@ -222,41 +222,125 @@ h1 {
   letter-spacing: -0.01em;
 }
 
-.table-wrap {
-  overflow-x: auto; /* lets the table scroll sideways on a phone */
-}
-
-table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-th {
-  padding: 10px 16px;
-  text-align: left;
-  font-weight: 500;
-  color: #4b5563;
-  border-bottom: 1px solid #111827;
-}
-
-td {
-  padding: 14px 16px;
+.project {
+  padding: 28px 0;
   border-top: 1px solid #e5e7eb;
 }
 
-th:first-child,
-td:first-child {
-  padding-left: 0;
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
 }
 
-td:first-child {
+.project h3 {
+  margin: 0;
+  font-size: 22px;
   font-weight: 600;
 }
 
-td:nth-child(3) {
+.project-links {
+  margin: 0;
+  font-size: 15px;
+}
+
+.project p {
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.project .tagline {
+  margin: 8px 0 12px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.project .stack {
+  margin-bottom: 0;
   font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* ---------- About ---------- */
+#about {
+  margin-top: 72px;
+}
+
+#about h2 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.about-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.about-text {
+  flex: 3 1 420px;
+  min-width: 0;
+}
+
+.about-text p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.about-text .resume-link {
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.experience {
+  flex: 2 1 300px;
+  min-width: 0;
+}
+
+.experience h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.experience ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience li {
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.experience li b {
+  display: block;
+  font-weight: 600;
+}
+
+.experience li span {
+  font-size: 15px;
+  color: #4b5563;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 72px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 15px;
+  color: #4b5563;
 }
 
 /* ---------- Phones ---------- */
