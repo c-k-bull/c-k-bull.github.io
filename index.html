@@ -4,46 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caroline Bull</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
-      <h1>Caroline Bull</h1>
+      <div class="repo-label">caroline-bull / README.md</div>
       <nav>
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#">Experience</a>
+        <a href="#">Resume</a>
+        <a href="#">GitHub</a>
       </nav>
     </header>
 
     <main>
-      <section id="about">
-        <h2>About</h2>
-        <p>Placeholder: a few sentences about you.</p>
+      <section class="intro">
+        <p class="subline">CS at the University of Michigan · graduating May 2028</p>
+        <h1>Hi, I'm Caroline. Here's the short version, as a crossword.</h1>
+        <p>Click a clue to fill it in. If you're in a hurry,
+          <a href="#projects">skip to the projects</a>.</p>
+      </section>
+
+      <section class="puzzle">
+        <div class="grid-area">
+          <div id="grid"></div>
+          <div class="grid-controls">
+            <span id="solved-count">1 / 7 solved</span>
+            <button id="reveal-all">reveal all</button>
+          </div>
+        </div>
+
+        <div class="clues">
+          <h2>Across</h2>
+          <button class="clue" data-id="2A"><b>2</b> Second half of the name of my lease-reading RAG project (4)</button>
+          <button class="clue" data-id="4A"><b>4</b> Lab glassware, or what my crossword helper is brewed in (5)</button>
+          <button class="clue" data-id="5A"><b>5</b> I can drop one now, after seven summers of falling off two (3)</button>
+          <button class="clue" data-id="6A"><b>6</b> Where I'll graduate in May 2028, as it appears in my email (5)</button>
+
+          <h2>Down</h2>
+          <button class="clue" data-id="1D"><b>1</b> ___ Kitchen, where I carried plates for three years of high school (5)</button>
+          <button class="clue" data-id="3D"><b>3</b> Company with famously yellow robots, where I spent last summer (5)</button>
+          <button class="clue" data-id="4D"><b>4</b> What my movie ranker pits head to head, two at a time (4)</button>
+
+          <div id="detail"></div>
+        </div>
       </section>
 
       <section id="projects">
         <h2>Projects</h2>
-        <article>
-          <h3>Project name</h3>
-          <p>Placeholder: what it does and what it's built with.</p>
-          <a href="#">Live site</a>
-          <a href="#">Code</a>
-        </article>
-      </section>
-
-      <section id="experience">
-        <h2>Experience</h2>
-        <article>
-          <h3>Role, Company</h3>
-          <p>Placeholder: dates and one line on what you did.</p>
-        </article>
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>What it is</th>
+              <th>Result</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LeaseLens</td>
+              <td>RAG over commercial leases with cited answers</td>
+              <td>MRR .588 → .682 with reranking</td>
+              <td><a href="#">Code</a></td>
+            </tr>
+            <tr>
+              <td>rankmymovies</td>
+              <td>Head-to-head ranking of a Letterboxd export</td>
+              <td>Live</td>
+              <td><a href="https://rankmymovies.vercel.app">Try it</a> · <a href="#">Code</a></td>
+            </tr>
+            <tr>
+              <td>crossword-helper</td>
+              <td>Flask + Postgres app, containerized</td>
+              <td>CI passing</td>
+              <td><a href="#">Try it</a> · <a href="#">Code</a></td>
+            </tr>
+          </tbody>
+        </table>
       </section>
     </main>
 
-    <footer id="contact">
-      <h2>Contact</h2>
-      <p>Placeholder: email, GitHub, LinkedIn.</p>
-    </footer>
+    <script src="script.js"></script>
   </body>
 </html>
