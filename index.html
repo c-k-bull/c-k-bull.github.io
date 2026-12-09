@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The System Hides Its Own Harm | Caroline Bull | Final Portfolio</title>
+<title>Hidden Harm | Caroline Bull | Final Portfolio</title>
 <meta name="description" content="Final portfolio for Politics of Policing and Prisons in the U.S., Fall 2026, by Caroline Bull.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,19 +64,35 @@
   .rail .what strong { font-weight: 600; display: block; }
   .rail .what span { color: var(--muted); }
 
+  /* The thread: semester overview */
+  .thread h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; }
+  .thread .intro { font-family: var(--serif); font-size: 20px; line-height: 1.55; color: #333; max-width: 760px; margin: 0 0 36px; }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+  .stages li { padding: 22px 24px 8px 0; }
+  .stages li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .stages .step { font-family: var(--serif); font-size: 15px; color: var(--accent); }
+  .stages h3 { font-size: 23px; line-height: 1.25; margin: 4px 0 10px; }
+  .stages p { font-size: 15px; color: #333; margin: 0 0 12px; }
+  .stages .pieces { font-size: 13px; color: var(--muted); }
+  .changed { margin-top: 36px; background: var(--soft); padding: 28px 32px; max-width: 860px; }
+  .changed h3 { font-size: 22px; margin-bottom: 10px; }
+  .changed p { margin: 0 0 12px; font-size: 16px; }
+  .changed p:last-child { margin-bottom: 0; }
+
   /* Assignment sections */
   .assignment h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; }
-  .assignment .summary { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: #333; max-width: 720px; margin: 0 0 28px; }
+  .assignment .summary { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: #333; max-width: 760px; margin: 0 0 28px; }
   figure { margin: 0; }
   figure a { display: block; border: 1px solid var(--rule); background: var(--soft); }
   figure img { width: 100%; height: auto; }
   figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
   .badge { display: inline-block; margin-left: 10px; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px; font-size: 11px; letter-spacing: .08em; vertical-align: middle; }
 
-  .pair { display: flex; flex-wrap: wrap; gap: 48px; }
-  .pair > div { flex: 1 1 380px; min-width: 0; }
-  .pair h2 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; }
-  .pair p { margin: 0 0 18px; color: #333; }
+  .connects { margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; }
+  .connects .label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .connects p { margin: 0; font-size: 15px; color: #333; }
+  .connects a { font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--accent); }
+
   .read-link { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
   footer { padding: 28px 0 64px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -87,6 +103,8 @@
     .essay { column-count: 1; }
     .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
     nav.toc ol { gap: 6px 18px; }
+    .stages li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .changed { padding: 22px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print { nav.toc { position: static; } .essay { column-count: 1; } }
@@ -106,6 +124,7 @@
   <div class="wrap">
     <ol>
       <li><a href="#home">Home</a></li>
+      <li><a href="#thread">The Thread</a></li>
       <li><a href="#map-1">Concept Map 1</a></li>
       <li><a href="#map-2">Concept Map 2</a></li>
       <li><a href="#map-3">Concept Map 3</a></li>
@@ -121,23 +140,23 @@
   <!-- HOME / ESSAY -->
   <section id="home" class="lead" aria-labelledby="home-title">
     <article>
-      <p class="eyebrow">Lead essay · Home</p>
-      <h1 id="home-title">The System Hides Its Own Harm</h1>
-      <p class="deck">What is the greatest challenge of the criminal punishment system? Its harm happens where the people with power can't see it.</p>
+      <p class="eyebrow">Home · Essay</p>
+      <h1 id="home-title">Hidden Harm</h1>
+      <p class="deck">What is the greatest challenge of the criminal punishment system?</p>
       <div class="essay">
-        <p>I think the greatest challenge of the criminal punishment system is that its harm happens where the people with the power to change it can't see it, while the people who do see it are pushed out of politics. That combination is what lets the system keep going even when the evidence says it doesn't work.</p>
+        <p>I think the greatest challenge of the criminal punishment system is that its harm happens where the people with the power to change it either can't or won't see it, while the people who experience it are pushed out of politics. Harm can be thought of as anything that damages someone physically, emotionally, or economically, whether or not the law counts it as a crime (Lecture 9/9). The combination of hidden harm and powerless victims is what lets the system keep going even when the evidence says it doesn't work.</p>
 
-        <p>The first problem is that harm is hidden by design. Surveillance is justified as crime control, but the data used to prove it works comes from the police themselves, and departments have reclassified crimes to look more successful (Piston et al. 2025). The biggest decisions in the system, like charges, plea deals, and parole, are made by officials most voters can't even name (Boston et al. 2026), and the courts and agencies meant to check them usually side with the officials instead (Dolovich 2022). I saw a small version of this in Judge Simpson's courtroom. When a defendant wasn't there the first time their name was called, everyone glanced at the door, and then, "Alright. Failure to appear. Next case," with a $5,000 bond set in seconds. The bail bond companies that profit from moments like that were never in the room (Lecture 10/5).</p>
+        <p>The first problem is that harm is hidden by design. Surveillance is justified as crime control, but the data used to justify it comes from the police themselves, and departments under pressure for better statistics have reclassified crimes to make their numbers look better (Piston et al. 2025). This means the public is told policing works from the numbers, but they're not seeing the full story. The same thing happens further along in the system. The biggest decisions, like charges, plea deals, and parole, are made by officials most voters can't even name (Boston et al. 2026), and the courts and agencies that are supposed to check them usually side with the officials instead (Dolovich 2022). The checks and balances to support defendants don't actually exist.</p>
 
-        <p>The second problem is that the people who do see the harm lose the power to stop it. Even a short jail stay lowers Black defendants' voting (White 2019), and court debt and criminal records cut people off from jobs, housing, and licenses (Lecture 11/9). Meanwhile, the voters with the most influence mostly experience punishment as something that happens to other people.</p>
+        <p>The second problem is that the people who do see the harm lose the power to stop it. Even a short jail stay lowers Black defendants' voting likelihood (White 2019), and court debt and criminal records cut people off from jobs, housing, and licenses (Lecture 11/9). Meanwhile, the voters with the most influence are less likely to experience this side of the system, so they don't have much reason to push for change.</p>
 
-        <p>Together, these problems turn harm into a cycle. Over 90% of incarcerated people experienced trauma before prison, and punishment adds more, with children of incarcerated parents six times more likely to be incarcerated themselves (Lecture 11/18). Because the harm stays hidden and the people living it have little power, every round of punishment sets up the next one.</p>
+        <p>Together, these problems turn harm into a cycle. Over 90% of incarcerated people experienced trauma before prison, and children of incarcerated parents are six times more likely to be incarcerated themselves (Lecture 11/18). Since the harm stays hidden and the people living it have little power, each round of punishment ends up setting up the next one.</p>
 
-        <p>Someone could argue that racism is the greatest challenge, and the evidence of racial disparity is everywhere in this course. But I think racism lasts in the system because of this same invisibility. Van Cleve (2016) found that even defense attorneys who knew the courts were unfair described them in colorblind terms, and the Washtenaw County report showed that the largest disparities start with police requests for charges, before cases ever reach a judge (Lecture 10/5). Bias that happens out of sight is bias that never gets corrected.</p>
+        <p>Someone could argue that racism is the greatest challenge, and racial disparity is woven into nearly every part of the punishment system. However, I think racism lasts in the system largely because of this invisibility. Van Cleve (2016) found that courtroom workers described the courts in colorblind terms even while treating defendants unfairly, and the Washtenaw County report showed that the largest disparities start with police requests for charges, before cases ever reach a judge (Lecture 10/5). When bias happens at stages the public never sees, there's very little pressure to correct it.</p>
 
-        <p>The moments when the system did change support this. California hunger strikers forced hearings on solitary confinement by making their conditions impossible to ignore (Quintanilla 2023), families mobilize when they see a loved one targeted by police (Walker 2020), and Wendell Brown, whom I heard speak at the Wrongful Conviction Summit, came home partly because his case got attention most wrongfully convicted people never receive. In each case, change came after the harm became visible, and almost always through enormous effort from the people with the least to give.</p>
+        <p>The moments when the system did change also support this. California hunger strikers forced hearings on solitary confinement by making their conditions impossible to ignore (Quintanilla 2023), families mobilize when they see a loved one targeted by police (Walker 2020), and Wendell Brown, whom I heard speak at the Wrongful Conviction Summit, came home partly because his case got media and government attention that most wrongfully convicted people never receive. In each case, change came after the harm became visible, and it came from people who had to fight for power, not from officials who were given it by election.</p>
 
-        <p>That's why I think visibility matters more than any single policy. Reforms that make punishment look fairer can leave its costs just as hidden as before. Real change will depend on making those costs impossible to ignore for the people who have the power to end them.</p>
+        <p>That's why I think visibility matters more than any single policy. Reforms can make punishment look fairer while leaving its costs just as hidden as before, so real change depends on making those costs visible to the people who have the power to end them.</p>
       </div>
     </article>
 
@@ -154,17 +173,57 @@
     </aside>
   </section>
 
+  <!-- THE THREAD: OVERALL THEME -->
+  <section id="thread" class="thread" aria-labelledby="thread-title">
+    <p class="eyebrow">The Thread · How the semester fits together</p>
+    <h2 id="thread-title">Three questions, one answer</h2>
+    <p class="intro">Each concept map asked a different question about the punishment system, and each one ended up pointing back to the same problem: the system's costs fall on people who can't be seen or heard, and the people who make the decisions rarely have to look.</p>
+
+    <ol class="stages">
+      <li>
+        <div class="step">Unit 1 · Policing</div>
+        <h3>What does punishment target?</h3>
+        <p>Surveillance is justified as crime control, but it mostly targets "disorder" and people instead of harm, and the evidence that it works comes from the police themselves.</p>
+        <div class="pieces"><a href="#map-1">Concept Map 1</a></div>
+      </li>
+      <li>
+        <div class="step">Unit 2 · Courts, prisons &amp; immigration</div>
+        <h3>Who decides, and who checks them?</h3>
+        <p>Prosecutors, parole boards, and ICE make the biggest decisions out of sight, and the courts and lawmakers meant to check them usually side with them instead.</p>
+        <div class="pieces"><a href="#map-2">Concept Map 2</a> · <a href="#reflection-1">Reflection 1</a> · <a href="#reflection-2">Reflection 2</a></div>
+      </li>
+      <li>
+        <div class="step">Unit 3 · Consequences &amp; change</div>
+        <h3>Where does harm come from?</h3>
+        <p>Most harm starts with trauma and poverty long before a crime, and punishment adds more, taking away the political voice people would need to break the cycle.</p>
+        <div class="pieces"><a href="#map-3">Concept Map 3</a> · <a href="#power-map">Power Map</a></div>
+      </li>
+    </ol>
+
+    <div class="changed">
+      <h3>How my thinking changed</h3>
+      <p>At the start of the semester, I thought the problem was a specific practice, like surveillance or stop-and-frisk, and that fixing those practices would fix the system. My first direct engagement activity started to change that. Judge Simpson's courtroom was respectful and careful, but I still watched a $5,000 bond get set in seconds, and I realized that a fair-looking courtroom can sit on top of decisions and incentives nobody in the room can see.</p>
+      <p>By the end of the semester, I was asking less about which policy is broken and more about who gets to see the harm and who gets to act on it. That question is what connects all three maps, and it's what my final essay tries to answer.</p>
+    </div>
+  </section>
+
   <!-- CONCEPT MAP 1 -->
   <section id="map-1" class="assignment" aria-labelledby="map-1-title">
     <p class="eyebrow">01 · Concept Map 1 · Policing</p>
     <h2 id="map-1-title">What Gets Targeted</h2>
-    <p class="summary">Surveillance is justified with "crime-reducing" claims, but it mostly targets crime that isn't harm while producing harm the law doesn't count as crime.</p>
+    <p class="summary">Surveillance is justified with "crime-reducing" claims, but it mostly targets crime that isn't harm while producing harm the law doesn't count as crime. This map built on the crime vs. harm framework from the first week of class, which ended up shaping the rest of the portfolio.</p>
     <figure>
       <a href="assets/concept-map-1.png" target="_blank" rel="noopener">
         <img src="assets/concept-map-1.png" alt="Concept Map 1. Main idea: surveillance, justified by crime-reduction claims, produces more harm than it stops. Three components: surveillance-heavy policing doesn't reduce crime, surveillance targets crime that isn't harm, and surveillance creates harm that isn't considered crime, with evidence nodes, labeled cross-connections, and a citation key." loading="lazy">
       </a>
       <figcaption>Select the map to open it full size.</figcaption>
     </figure>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Map 2:</strong> One small node here, the principal-agent problem (police chiefs can't see what officers do on the street), became the whole argument of <a href="#map-2">Concept Map 2</a>, applied to prosecutors, parole boards, and ICE.</p>
+      <p><strong>To Map 3:</strong> This map asked what punishment targets. <a href="#map-3">Concept Map 3</a> reuses the same definition of harm to ask where harm actually comes from in the first place.</p>
+      <p><strong>To the essay:</strong> The finding that surveillance's success is measured with police-produced data is the first example of hidden harm in my <a href="#home">final essay</a>.</p>
+    </div>
   </section>
 
   <!-- CONCEPT MAP 2 -->
@@ -178,6 +237,12 @@
       </a>
       <figcaption>Select the map to open it full size.</figcaption>
     </figure>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Reflection 1:</strong> The plea offers and charging decisions this map describes are exactly the parts of the process I couldn't see from the gallery in <a href="#reflection-1">Reflection 1</a>.</p>
+      <p><strong>To Reflection 2:</strong> Wendell Brown's release in <a href="#reflection-2">Reflection 2</a> is an example of this map's third component, accountability that only came once people outside the system pushed for it.</p>
+      <p><strong>To Map 3:</strong> This map shows accountability coming from below. <a href="#map-3">Concept Map 3</a> asks why that's so hard, since punishment strips away the political voice people would need.</p>
+    </div>
   </section>
 
   <!-- CONCEPT MAP 3 -->
@@ -191,21 +256,37 @@
       </a>
       <figcaption>Select the map to open it full size.</figcaption>
     </figure>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Reflection 1:</strong> The automatic $5,000 bond I watched in <a href="#reflection-1">Reflection 1</a> is a small example of this map's second column, where fines, fees, and bail recreate the poverty behind harm.</p>
+      <p><strong>To Map 1:</strong> This map carries over the definition of harm from <a href="#map-1">Concept Map 1</a>, but flips the question from what punishment targets to what causes harm before punishment ever starts.</p>
+      <p><strong>To the essay:</strong> The cycle on this map is the "each round of punishment sets up the next one" argument in my <a href="#home">final essay</a>.</p>
+    </div>
   </section>
 
-  <!-- REFLECTIONS -->
-  <section class="pair" aria-label="Direct engagement reflections">
-    <div id="reflection-1">
-      <p class="eyebrow">04 · Reflection 1 <span class="badge">Revised</span></p>
-      <h2>A Morning at 14A-1 District Court</h2>
-      <p>I expected drama in Judge Simpson's courtroom and found kindness, along with a $5,000 bond set in seconds whenever someone missed their first call. This revision expands the connection to money bail and asks how much of the system a courtroom can actually show.</p>
-      <a class="read-link" href="docs/direct-engagement-1.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+  <!-- REFLECTION 1 -->
+  <section id="reflection-1" class="assignment" aria-labelledby="reflection-1-title">
+    <p class="eyebrow">04 · Direct Engagement Reflection 1 <span class="badge">Revised</span></p>
+    <h2 id="reflection-1-title">A Morning at 14A-1 District Court</h2>
+    <p class="summary">I expected drama in Judge Simpson's courtroom and found kindness, along with a $5,000 bond set in seconds whenever someone missed their first call. This revision expands the connection to money bail and asks how much of the system a courtroom can actually show.</p>
+    <a class="read-link" href="docs/direct-engagement-1.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Map 2:</strong> Watching a careful judge work inside a system that still sets automatic bonds is what led me to <a href="#map-2">Concept Map 2</a>'s focus on decisions made outside the courtroom.</p>
+      <p><strong>To Reflection 2:</strong> Both activities showed me how much depends on what's visible. Here it was what I couldn't see from the gallery, and in <a href="#reflection-2">Reflection 2</a> it was which cases get noticed at all.</p>
     </div>
-    <div id="reflection-2">
-      <p class="eyebrow">05 · Reflection 2</p>
-      <h2>The Wrongful Conviction Summit</h2>
-      <p>Wendell Brown's keynote raised a hard question: how do wrongful convictions happen, who can afford to fight them, and why do some cases get the attention that brings people home while most never do?</p>
-      <a class="read-link" href="docs/direct-engagement-2.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+  </section>
+
+  <!-- REFLECTION 2 -->
+  <section id="reflection-2" class="assignment" aria-labelledby="reflection-2-title">
+    <p class="eyebrow">05 · Direct Engagement Reflection 2</p>
+    <h2 id="reflection-2-title">The Wrongful Conviction Summit</h2>
+    <p class="summary">Wendell Brown's keynote raised a hard question: how do wrongful convictions happen, who can afford to fight them, and why do some cases get the attention that brings people home while most never do?</p>
+    <a class="read-link" href="docs/direct-engagement-2.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Reflection 1:</strong> The plea pressure and money bail I wrote about here are the same forces I watched play out quietly in the courtroom in <a href="#reflection-1">Reflection 1</a>.</p>
+      <p><strong>To the essay:</strong> Brown's story is one of my main examples in the <a href="#home">final essay</a> of change coming only after harm became visible.</p>
     </div>
   </section>
 
@@ -220,6 +301,11 @@
       </a>
       <figcaption>Select the map to open it full size.</figcaption>
     </figure>
+    <div class="connects">
+      <div class="label">How it connects</div>
+      <p><strong>To Map 3:</strong> [One sentence on how your power map relates to Concept Map 3's argument that breaking the cycle takes political power.]</p>
+      <p><strong>To the essay:</strong> [One sentence on how your power map shows who has the power to make hidden harm visible, or to end it.]</p>
+    </div>
   </section>
 </main>
 
@@ -244,7 +330,7 @@
           });
         });
       }, { rootMargin: '-30% 0px -60% 0px' });
-      ['home', 'map-1', 'map-2', 'map-3', 'reflection-1', 'reflection-2', 'power-map'].forEach(function (id) {
+      ['home', 'thread', 'map-1', 'map-2', 'map-3', 'reflection-1', 'reflection-2', 'power-map'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) obs.observe(el);
       });
