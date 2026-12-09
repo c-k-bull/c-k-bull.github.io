@@ -1,135 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caroline Bull</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header>
-      <div class="repo-label">caroline-bull / README.md</div>
-      <nav>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="resume.pdf">Resume</a>
-        <a href="https://github.com/c-k-bull">GitHub</a>
-      </nav>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The System Hides Its Own Harm | Caroline Bull | Final Portfolio</title>
+<meta name="description" content="Final portfolio for Politics of Policing and Prisons in the U.S., Fall 2026, by Caroline Bull.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1A1A;
+    --muted: #555555;
+    --rule: #DDDAD3;
+    --soft: #F1EFEA;
+    --accent: #A8231B;
+    --serif: Newsreader, Georgia, serif;
+    --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: #FFFFFF; color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  img { max-width: 100%; display: block; }
 
-    <main>
-      <section class="intro">
-        <p class="subline">CS at the University of Michigan · graduating May 2028</p>
-        <h1>Hi, I'm Caroline. Here's the short version, as a crossword.</h1>
-        <p>Click a clue to fill it in. If you're in a hurry,
-          <a href="#projects">skip to the projects</a>.</p>
-      </section>
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; }
+  .skip:focus { left: 1rem; z-index: 20; }
 
-      <section class="puzzle">
-        <div class="grid-area">
-          <div id="grid"></div>
-          <div class="grid-controls">
-            <span id="solved-count">1 / 7 solved</span>
-            <button id="reveal-all">reveal all</button>
-          </div>
-        </div>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
 
-        <div class="clues">
-          <h2>Across</h2>
-          <button class="clue" data-id="2A"><b>2</b> Second half of the name of my lease-reading RAG project (4)</button>
-          <button class="clue" data-id="4A"><b>4</b> Lab glassware, or what my crossword helper is brewed in (5)</button>
-          <button class="clue" data-id="5A"><b>5</b> I can drop one now, after seven summers of falling off two (3)</button>
-          <button class="clue" data-id="6A"><b>6</b> Where I'll graduate in May 2028, as it appears in my email (5)</button>
+  /* Masthead */
+  .masthead { border-bottom: 3px solid var(--ink); padding: 28px 0 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .masthead .title { font-family: var(--serif); font-size: 44px; line-height: 1; letter-spacing: -0.01em; }
+  .masthead .meta { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.5; }
 
-          <h2>Down</h2>
-          <button class="clue" data-id="1D"><b>1</b> ___ Kitchen, where I carried plates for three years of high school (5)</button>
-          <button class="clue" data-id="3D"><b>3</b> Company with famously yellow robots, where I spent last summer (5)</button>
-          <button class="clue" data-id="4D"><b>4</b> What my movie ranker pits head to head, two at a time (4)</button>
+  /* Table of contents */
+  nav.toc { position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid var(--ink); }
+  nav.toc ol { list-style: none; margin: 0; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  nav.toc a { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  nav.toc a.active { color: var(--accent); }
 
-          <div id="detail"></div>
-        </div>
-      </section>
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  section { border-bottom: 1px solid var(--rule); padding: 56px 0; }
 
-      <section id="projects">
-        <h2>Projects</h2>
+  /* Lead essay */
+  .lead { display: flex; flex-wrap: wrap; gap: 48px; }
+  .lead article { flex: 999 1 560px; min-width: 0; }
+  .lead h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .deck { font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+  .essay { column-count: 2; column-gap: 36px; font-size: 16.5px; }
+  .essay p { margin: 0 0 16px; }
+  .essay p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 62px; line-height: .9; padding: 6px 8px 0 0; color: var(--accent); }
 
-        <article class="project" id="leaselens">
-          <div class="project-head">
-            <h3>LeaseLens</h3>
-            <p class="project-links">
-              <a href="https://github.com/c-k-bull/leaselens">Code on GitHub</a>
-            </p>
-          </div>
-          <p class="tagline">Ask questions about commercial leases and get answers that cite the exact section they came from.</p>
-          <p>The idea came from my commercial real estate internship. LeaseLens splits lease PDFs into section-aware chunks, retrieves the relevant ones with dense embeddings, reranks the top 20 with a cross-encoder, and has an LLM answer using only the top 4, with citations back to the source.</p>
-          <p>I wrote a 51-question evaluation set by hand so I could measure retrieval instead of eyeballing it. That's how I found the original embedding model was silently cutting chunks off at 256 tokens, and it's how I know the reranker helped: MRR went from .588 to .682. It also includes a fine-tuned DistilBERT clause classifier (70% accuracy against a 39% baseline), a FastAPI backend, 9 pytest tests and GitHub Actions CI. It runs locally in Docker.</p>
-          <p class="stack">Python · ChromaDB · sentence-transformers · DistilBERT · FastAPI · Docker</p>
-        </article>
+  .rail { flex: 1 1 280px; min-width: 0; border-left: 1px solid var(--rule); padding-left: 32px; }
+  .rail .label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .rail li a { display: flex; gap: 14px; }
+  .rail .num { font-family: var(--serif); font-size: 28px; color: var(--accent); line-height: 1; min-width: 34px; }
+  .rail .what { font-size: 15px; line-height: 1.4; }
+  .rail .what strong { font-weight: 600; display: block; }
+  .rail .what span { color: var(--muted); }
 
-        <article class="project" id="rankmymovies">
-          <div class="project-head">
-            <h3>rankmymovies</h3>
-            <p class="project-links">
-              <a href="https://rankmymovies.vercel.app">Try it live</a> ·
-              <a href="https://github.com/c-k-bull/rankmymovies">Code on GitHub</a>
-            </p>
-          </div>
-          <p class="tagline">Upload your Letterboxd export and rank everything you've watched through head-to-head matchups.</p>
-          <p>Letterboxd ratings tend to measure how good a film is, and I wanted to rank how much I actually enjoyed them, so rankmymovies asks one question over and over: which would you rather experience for the first time again? A short round builds an initial ranking, and an opt-in "big-time ranking mode" runs many more matchups for people who want precision. Films you watched but never rated start from your own average rating, with a boost if you liked or favorited them.</p>
-          <p>The React frontend is on Vercel and the FastAPI backend and Postgres database are on Render, with film metadata from TMDB.</p>
-          <p class="stack">React · FastAPI · Postgres · pandas · Vercel · Render</p>
-        </article>
+  /* Assignment sections */
+  .assignment h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; }
+  .assignment .summary { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: #333; max-width: 720px; margin: 0 0 28px; }
+  figure { margin: 0; }
+  figure a { display: block; border: 1px solid var(--rule); background: var(--soft); }
+  figure img { width: 100%; height: auto; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .badge { display: inline-block; margin-left: 10px; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px; font-size: 11px; letter-spacing: .08em; vertical-align: middle; }
 
-        <article class="project" id="crossword-helper">
-          <div class="project-head">
-            <h3>crossword-helper</h3>
-            <p class="project-links">
-              <a href="#">Try it live</a> ·
-              <a href="https://github.com/c-k-bull/crossword-helper">Code on GitHub</a>
-            </p>
-          </div>
-          <p class="tagline">As an avid crossword solver, I wanted a way to get help on solving puzzles without the entire solution revealing itself.</p>
-          <p>Crosshelp allows you to see possible solutions based on pattern-matching, synonyms, or AI agents' interpretations of clues.</p>
-          <p>A Flask app backed by Postgres, containerized with Docker and served by gunicorn on Render. Getting it deployed meant debugging a container that exited silently with code 0, a port conflict with macOS AirPlay on 5000, and a Flask binding issue inside the container. Every push runs the pytest suite in GitHub Actions.</p>
-          <p class="stack">Python · Flask · Postgres · Docker · GitHub Actions</p>
-        </article>
-      </section>
+  .pair { display: flex; flex-wrap: wrap; gap: 48px; }
+  .pair > div { flex: 1 1 380px; min-width: 0; }
+  .pair h2 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; }
+  .pair p { margin: 0 0 18px; color: #333; }
+  .read-link { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
-      <section id="about">
-        <h2>About</h2>
-        <div class="about-layout">
-          <div class="about-text">
-            <p>I'm a junior at the University of Michigan studying Computer Science and Political Science, graduating in May 2028. I'm looking for software engineering and ML internships for summer 2027.</p>
-            <p>I like building things I can measure, which is why most of my projects come with an evaluation set. On campus I'm an instructional aide for EECS 201, a CS peer advisor, and a research assistant doing literature reviews on AI and political institutions for an academic book. I've also studied abroad in São Paulo.</p>
-            <p>Before CS took over, I worked at a public defender's office and in commercial real estate, and I spent three years of high school serving tables at Olga's Kitchen.</p>
-            <p class="resume-link"><a href="resume.pdf">Download my resume (PDF)</a></p>
-          </div>
+  footer { padding: 28px 0 64px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
-          <div class="experience">
-            <h3>Experience</h3>
-            <ul>
-              <li><b>FANUC America - </b><span>Software &amp; Automation Engineering Intern · Summer 2026</span></li>
-              <li><b>U-M Department of American Culture - </b><span>Research Assistant · Feb 2026 to present</span></li>
-              <li><b>U-M Computer Science &amp; Engineering - </b><span>Instructional Aide, EECS 201 · CS Peer Advisor</span></li>
-              <li><b>Reach Consulting Group - </b><span>VP of New Member Education, Technology Consultant · Aug 2025 to present</span></li>
-              <li><b>Public Defender's Office / Prosecutor's Office - </b><span>Intern · two summers</span></li>
-              <li><b>Olga's Kitchen - </b><span>Server · three years</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .masthead .meta { text-align: left; }
+    .essay { column-count: 1; }
+    .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
+    nav.toc ol { gap: 6px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { nav.toc { position: static; } .essay { column-count: 1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
 
-    <footer>
-      <p>Get in touch: <a href="mailto:ckbull@umich.edu">ckbull@umich.edu</a> ·
-        <a href="https://www.linkedin.com/in/caroline-bull/">LinkedIn</a> ·
-        <a href="https://github.com/c-k-bull">GitHub</a> ·
-        <a href="resume.pdf">Resume</a></p>
-    </footer>
+<div class="wrap">
+  <header class="masthead">
+    <div class="title">The Second Face</div>
+    <div class="meta">Caroline Bull · Final Portfolio<br>Politics of Policing and Prisons · Fall 2026</div>
+  </header>
+</div>
 
-    <script src="script.js"></script>
-  </body>
+<nav class="toc" aria-label="Table of contents">
+  <div class="wrap">
+    <ol>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#map-1">Concept Map 1</a></li>
+      <li><a href="#map-2">Concept Map 2</a></li>
+      <li><a href="#map-3">Concept Map 3</a></li>
+      <li><a href="#reflection-1">Reflection 1</a></li>
+      <li><a href="#reflection-2">Reflection 2</a></li>
+      <li><a href="#power-map">Power Map</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HOME / ESSAY -->
+  <section id="home" class="lead" aria-labelledby="home-title">
+    <article>
+      <p class="eyebrow">Lead essay · Home</p>
+      <h1 id="home-title">The System Hides Its Own Harm</h1>
+      <p class="deck">What is the greatest challenge of the criminal punishment system? Its harm happens where the people with power can't see it.</p>
+      <div class="essay">
+        <p>I think the greatest challenge of the criminal punishment system is that its harm happens where the people with the power to change it can't see it, while the people who do see it are pushed out of politics. That combination is what lets the system keep going even when the evidence says it doesn't work.</p>
+
+        <p>The first problem is that harm is hidden by design. Surveillance is justified as crime control, but the data used to prove it works comes from the police themselves, and departments have reclassified crimes to look more successful (Piston et al. 2025). The biggest decisions in the system, like charges, plea deals, and parole, are made by officials most voters can't even name (Boston et al. 2026), and the courts and agencies meant to check them usually side with the officials instead (Dolovich 2022). I saw a small version of this in Judge Simpson's courtroom. When a defendant wasn't there the first time their name was called, everyone glanced at the door, and then, "Alright. Failure to appear. Next case," with a $5,000 bond set in seconds. The bail bond companies that profit from moments like that were never in the room (Lecture 10/5).</p>
+
+        <p>The second problem is that the people who do see the harm lose the power to stop it. Even a short jail stay lowers Black defendants' voting (White 2019), and court debt and criminal records cut people off from jobs, housing, and licenses (Lecture 11/9). Meanwhile, the voters with the most influence mostly experience punishment as something that happens to other people.</p>
+
+        <p>Together, these problems turn harm into a cycle. Over 90% of incarcerated people experienced trauma before prison, and punishment adds more, with children of incarcerated parents six times more likely to be incarcerated themselves (Lecture 11/18). Because the harm stays hidden and the people living it have little power, every round of punishment sets up the next one.</p>
+
+        <p>Someone could argue that racism is the greatest challenge, and the evidence of racial disparity is everywhere in this course. But I think racism lasts in the system because of this same invisibility. Van Cleve (2016) found that even defense attorneys who knew the courts were unfair described them in colorblind terms, and the Washtenaw County report showed that the largest disparities start with police requests for charges, before cases ever reach a judge (Lecture 10/5). Bias that happens out of sight is bias that never gets corrected.</p>
+
+        <p>The moments when the system did change support this. California hunger strikers forced hearings on solitary confinement by making their conditions impossible to ignore (Quintanilla 2023), families mobilize when they see a loved one targeted by police (Walker 2020), and Wendell Brown, whom I heard speak at the Wrongful Conviction Summit, came home partly because his case got attention most wrongfully convicted people never receive. In each case, change came after the harm became visible, and almost always through enormous effort from the people with the least to give.</p>
+
+        <p>That's why I think visibility matters more than any single policy. Reforms that make punishment look fairer can leave its costs just as hidden as before. Real change will depend on making those costs impossible to ignore for the people who have the power to end them.</p>
+      </div>
+    </article>
+
+    <aside class="rail" aria-label="In this portfolio">
+      <div class="label">In this portfolio</div>
+      <ol>
+        <li><a href="#map-1"><span class="num">01</span><span class="what"><strong>What gets targeted</strong><span>Concept Map 1 · Policing</span></span></a></li>
+        <li><a href="#map-2"><span class="num">02</span><span class="what"><strong>Who decides</strong><span>Concept Map 2 · Courts &amp; prisons</span></span></a></li>
+        <li><a href="#map-3"><span class="num">03</span><span class="what"><strong>Where harm comes from</strong><span>Concept Map 3 · The cycle</span></span></a></li>
+        <li><a href="#reflection-1"><span class="num">04</span><span class="what"><strong>What a courtroom shows</strong><span>Reflection 1 · Revised</span></span></a></li>
+        <li><a href="#reflection-2"><span class="num">05</span><span class="what"><strong>Who gets seen</strong><span>Reflection 2 · Wrongful Conviction Summit</span></span></a></li>
+        <li><a href="#power-map"><span class="num">06</span><span class="what"><strong>Where change is possible</strong><span>Institutional Power Map</span></span></a></li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- CONCEPT MAP 1 -->
+  <section id="map-1" class="assignment" aria-labelledby="map-1-title">
+    <p class="eyebrow">01 · Concept Map 1 · Policing</p>
+    <h2 id="map-1-title">What Gets Targeted</h2>
+    <p class="summary">Surveillance is justified with "crime-reducing" claims, but it mostly targets crime that isn't harm while producing harm the law doesn't count as crime.</p>
+    <figure>
+      <a href="assets/concept-map-1.png" target="_blank" rel="noopener">
+        <img src="assets/concept-map-1.png" alt="Concept Map 1. Main idea: surveillance, justified by crime-reduction claims, produces more harm than it stops. Three components: surveillance-heavy policing doesn't reduce crime, surveillance targets crime that isn't harm, and surveillance creates harm that isn't considered crime, with evidence nodes, labeled cross-connections, and a citation key." loading="lazy">
+      </a>
+      <figcaption>Select the map to open it full size.</figcaption>
+    </figure>
+  </section>
+
+  <!-- CONCEPT MAP 2 -->
+  <section id="map-2" class="assignment" aria-labelledby="map-2-title">
+    <p class="eyebrow">02 · Concept Map 2 · Courts, Prisons &amp; Immigration</p>
+    <h2 id="map-2-title">Who Decides</h2>
+    <p class="summary">The punishment system is supposedly checked by voters, courts, and lawmakers, but it makes its biggest decisions out of sight, so real accountability usually comes from the people being punished.</p>
+    <figure>
+      <a href="assets/concept-map-2.png" target="_blank" rel="noopener">
+        <img src="assets/concept-map-2.png" alt="Concept Map 2. Main idea: the punishment system makes its biggest decisions out of sight, so accountability comes from the people being punished. Three columns: hidden discretion, oversight that sides with officials, and accountability forced from below, with evidence nodes and a citation key." loading="lazy">
+      </a>
+      <figcaption>Select the map to open it full size.</figcaption>
+    </figure>
+  </section>
+
+  <!-- CONCEPT MAP 3 -->
+  <section id="map-3" class="assignment" aria-labelledby="map-3-title">
+    <p class="eyebrow">03 · Concept Map 3 · Consequences &amp; Abolition</p>
+    <h2 id="map-3-title">Where Harm Comes From</h2>
+    <p class="summary">The punishment system treats harm like it starts with the crime, but most harm starts years earlier in trauma and poverty, and punishment hands it to the next generation. Breaking the cycle means fixing root causes instead of punishing their symptoms.</p>
+    <figure>
+      <a href="assets/concept-map-3.png" target="_blank" rel="noopener">
+        <img src="assets/concept-map-3.png" alt="Concept Map 3. Main idea: harm starts long before the crime and punishment restarts the cycle. Three columns: harm starts before the crime, punishment restarts the cycle, and breaking the cycle means building, with a cycle arc, counterpoints, outside sources, and a citation key." loading="lazy">
+      </a>
+      <figcaption>Select the map to open it full size.</figcaption>
+    </figure>
+  </section>
+
+  <!-- REFLECTIONS -->
+  <section class="pair" aria-label="Direct engagement reflections">
+    <div id="reflection-1">
+      <p class="eyebrow">04 · Reflection 1 <span class="badge">Revised</span></p>
+      <h2>A Morning at 14A-1 District Court</h2>
+      <p>I expected drama in Judge Simpson's courtroom and found kindness, along with a $5,000 bond set in seconds whenever someone missed their first call. This revision expands the connection to money bail and asks how much of the system a courtroom can actually show.</p>
+      <a class="read-link" href="docs/direct-engagement-1.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+    </div>
+    <div id="reflection-2">
+      <p class="eyebrow">05 · Reflection 2</p>
+      <h2>The Wrongful Conviction Summit</h2>
+      <p>Wendell Brown's keynote raised a hard question: how do wrongful convictions happen, who can afford to fight them, and why do some cases get the attention that brings people home while most never do?</p>
+      <a class="read-link" href="docs/direct-engagement-2.pdf" target="_blank" rel="noopener">Read the full reflection (PDF)</a>
+    </div>
+  </section>
+
+  <!-- POWER MAP -->
+  <section id="power-map" class="assignment" aria-labelledby="power-map-title" style="border-bottom: 0">
+    <p class="eyebrow">06 · Institutional Power Map</p>
+    <h2 id="power-map-title">Where Change Is Possible</h2>
+    <p class="summary">[Add one or two sentences: the issue, the key actors, and what the map shows about where change is possible.]</p>
+    <figure>
+      <a href="assets/power-map.png" target="_blank" rel="noopener">
+        <img src="assets/power-map.png" alt="Institutional Power Map. [Describe the issue and the main actors shown on the map.]" loading="lazy">
+      </a>
+      <figcaption>Select the map to open it full size.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Caroline Bull · University of Michigan · Fall 2026</span>
+    <span>Sources are cited within each assignment</span>
+  </footer>
+</div>
+
+<script>
+  // Highlight the section currently in view in the top navigation.
+  (function () {
+    try {
+      var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      ['home', 'map-1', 'map-2', 'map-3', 'reflection-1', 'reflection-2', 'power-map'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    } catch (err) { /* navigation still works without highlighting */ }
+  })();
+</script>
+</body>
 </html>
